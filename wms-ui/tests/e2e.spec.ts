@@ -149,4 +149,29 @@ test.describe("Warehouse Management System E2E", () => {
     await page.goto("/dashboard");
     await expect(page).toHaveURL(/\/login/);
   });
+
+  test("8. Admin navigates Shuttle, Pallets, Movements, and Users pages", async ({
+    page,
+  }) => {
+    await loginViaUI(page, ADMIN_USER, ADMIN_PASS);
+
+    await page.goto("/shuttle");
+    await expect(page.getByText("SH-01")).toBeVisible();
+
+    await page.goto("/pallets");
+    await expect(page.getByRole("heading", { name: "Pallets" })).toBeVisible();
+
+    await page.goto("/movements");
+    await expect(page.getByRole("heading", { name: "Movements" })).toBeVisible();
+
+    await page.goto("/users");
+    await expect(page.getByRole("heading", { name: "Users" })).toBeVisible();
+    await expect(page.getByText(ADMIN_USER).first()).toBeVisible();
+  });
+
+  test("9. Technician is blocked from /users (RBAC)", async ({ page }) => {
+    await loginViaUI(page, TECH_USER, TECH_PASS);
+    await page.goto("/users");
+    await expect(page.getByRole("heading", { name: "Users" })).not.toBeVisible();
+  });
 });
