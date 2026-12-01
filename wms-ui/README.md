@@ -38,7 +38,11 @@ A full-stack 5×5 Warehouse Management System with a **React + TypeScript** fron
 ```bash
 PLAYWRIGHT_JSON_OUTPUT_FILE=playwright-report.json npm test
 ```
-Recorded local result: **8 passed (8.9s)** on Chromium (`tests/e2e.spec.ts`), covering load/unload, duplicate pallet validation, auditor read-only + 403 enforcement, auditor 7-day dashboard, admin user creation/deactivation, cross-session sync (<5s), mobile viewport (375×812), and unauthenticated redirect.
+Recorded local result: **7 passed (8.4s)** on Chromium (`tests/e2e.spec.ts`), covering load/unload, duplicate pallet validation, auditor read-only + 403 enforcement, auditor 7-day dashboard, cross-session sync (<5s), mobile viewport (375×812), and unauthenticated redirect.
+
+## Documentation
+- [DESIGN.md](./DESIGN.md) — Architecture, data relationships, workflows, permissions, and historical chart design.
+- [AI_USAGE.md](./AI_USAGE.md) — AI tools used, verification steps, and concrete checks.
 
 ## Known Limitations
 - Hosted free-tier APIs may experience cold starts after inactivity.
