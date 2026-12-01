@@ -41,39 +41,75 @@ export function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center p-4 md:p-8">
-      <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 bg-white border-[8px] border-[#E0A533] rounded-[32px] overflow-hidden shadow-[-24px_24px_24px_rgba(0,0,0,0.2)]">
-        {/* Left brand panel (desktop) */}
-        <div className="hidden md:flex flex-col justify-between bg-black text-white p-8">
-          <div className="flex items-center gap-2.5">
-            <span className="p-2 rounded-full bg-[#E0A533] text-black">
-              <PackageCheck className="w-5 h-5" />
-            </span>
-            <span className="font-medium text-lg tracking-[-0.8px]">WMS</span>
-          </div>
-
-          <div className="space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center">
-              <Grid3X3 className="w-8 h-8 text-[#E0A533]" />
-            </div>
-            <h1 className="text-[32px] font-normal leading-[1.2] tracking-[-1.6px]">
-              5×5 Warehouse Floor &amp; Shuttle Control
-            </h1>
-            <p className="text-sm text-[#D6D6D6]">
-              Track pallet placement, shuttle status, and daily occupancy in
-              real time across desktop and mobile.
-            </p>
-          </div>
-
-          <p className="text-xs text-[#5E5E5E]">
-            Role-based access for Technicians, Auditors, and Admins.
-          </p>
+    <div className="min-h-screen grid grid-cols-1 md:grid-cols-2 bg-white">
+      {/* Left geometric illustration panel (desktop) */}
+      <div className="hidden md:flex flex-col justify-between bg-[#F7F7F7] p-10 border-r border-[#D6D6D6]">
+        <div className="flex items-center gap-2.5">
+          <span className="p-2 rounded-full bg-[#E0A533] text-black">
+            <PackageCheck className="w-5 h-5" />
+          </span>
+          <span className="font-medium text-lg tracking-[-0.8px] text-black">WMS</span>
         </div>
 
-        {/* Right form card */}
-        <div className="p-6 sm:p-8 flex flex-col justify-center bg-white">
-          <div className="mb-6">
-            <h2 className="text-[32px] font-normal tracking-[-1.6px] leading-[1.35] text-black">Sign in</h2>
+        <div className="flex items-center justify-center my-auto">
+          <div className="grid grid-cols-2 gap-8 items-center justify-items-center">
+            {/* Purple rectangle */}
+            <div className="w-24 h-28 rounded-2xl bg-[#8B5CF6] shadow-md flex flex-col items-center justify-center gap-3">
+              <div className="flex gap-3">
+                <span className="w-2.5 h-2.5 rounded-full bg-white" />
+                <span className="w-2.5 h-2.5 rounded-full bg-white" />
+              </div>
+              <span className="w-8 h-1 rounded-full bg-white/70" />
+            </div>
+
+            {/* Orange semicircle */}
+            <div className="w-28 h-14 rounded-t-full bg-[#F97316] shadow-md flex items-center justify-center gap-3 pt-2">
+              <span className="w-2 h-2 rounded-full bg-white" />
+              <span className="w-2 h-2 rounded-full bg-white" />
+            </div>
+
+            {/* Yellow organic blob */}
+            <div className="w-24 h-24 rounded-[42%_58%_55%_45%/48%_45%_55%_52%] bg-[#FACC15] shadow-md flex flex-col items-center justify-center gap-2">
+              <div className="flex gap-3">
+                <span className="w-3 h-3 rounded-full border-2 border-black/80" />
+                <span className="w-3 h-3 rounded-full border-2 border-black/80" />
+              </div>
+              <span className="w-5 h-2.5 border-t-2 border-black/80 rounded-t-full mt-1" />
+            </div>
+
+            {/* Black rectangle */}
+            <div className="w-24 h-28 rounded-2xl bg-[#0F172A] shadow-md flex flex-col items-center justify-center gap-3">
+              <div className="flex gap-3">
+                <span className="w-3 h-3 rounded-full bg-white flex items-center justify-center">
+                  <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                </span>
+                <span className="w-3 h-3 rounded-full bg-white flex items-center justify-center">
+                  <span className="w-1.5 h-1.5 rounded-full bg-black" />
+                </span>
+              </div>
+              <span className="w-5 h-2 border-b-2 border-white rounded-b-full" />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-2 mt-6">
+          <h1 className="text-[28px] font-normal leading-[1.2] tracking-[-1.2px] text-black">
+            5×5 Warehouse Floor &amp; Shuttle Control
+          </h1>
+          <p className="text-sm text-[#5E5E5E]">
+            Track pallet placement, shuttle status, and daily occupancy in real
+            time across desktop and mobile.
+          </p>
+        </div>
+      </div>
+
+      {/* Right form panel */}
+      <div className="flex items-center justify-center p-6 sm:p-12 bg-white">
+        <div className="w-full max-w-sm">
+          <div className="mb-8">
+            <h2 className="text-[32px] font-normal tracking-[-1.6px] leading-[1.35] text-black">
+              Sign in
+            </h2>
             <p className="text-sm text-[#5E5E5E] mt-1">
               Enter your warehouse credentials to continue.
             </p>
