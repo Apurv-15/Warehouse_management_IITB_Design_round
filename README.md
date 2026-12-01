@@ -33,8 +33,8 @@ flowchart LR
 ### 5×5 Warehouse Floor Map
 ![Warehouse Map](docs/screenshots/warehouse-map.png)
 
-### Shuttle Telemetry
-![Shuttle Status](docs/screenshots/shuttle.png)
+### Login Page
+![Login Page](docs/screenshots/login.png)
 
 ---
 
