@@ -151,33 +151,6 @@ export function LoginPage() {
               {pending ? "Signing in..." : "Sign in"}
             </button>
           </form>
-
-          {/* Demo accounts panel (usernames & roles only) */}
-          <div className="mt-6 pt-5 border-t border-[#D6D6D6]">
-            <p className="text-[13px] font-inter font-bold uppercase tracking-wide text-[#5E5E5E] mb-2">
-              Demo accounts
-            </p>
-            <div className="grid grid-cols-3 gap-2 text-xs">
-              <div className="rounded-[16px] bg-[#F7F7F7] border border-[#D6D6D6] p-2.5">
-                <div className="font-mono font-medium text-black truncate">
-                  demo_admin
-                </div>
-                <div className="text-[#5E5E5E]">Admin</div>
-              </div>
-              <div className="rounded-[16px] bg-[#F7F7F7] border border-[#D6D6D6] p-2.5">
-                <div className="font-mono font-medium text-black truncate">
-                  demo_auditor
-                </div>
-                <div className="text-[#5E5E5E]">Auditor</div>
-              </div>
-              <div className="rounded-[16px] bg-[#F7F7F7] border border-[#D6D6D6] p-2.5">
-                <div className="font-mono font-medium text-black truncate">
-                  demo_technician
-                </div>
-                <div className="text-[#5E5E5E]">Technician</div>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
     </div>
