@@ -75,10 +75,19 @@ export function LoadPalletDialog({
         }),
       }),
     onSuccess: () => {
+      const storedPallet = palletNumber.trim();
+      const storedDest = destination;
       sessionStorage.removeItem(DRAFT_KEY);
+      setPalletNumber("");
+      setBarcode("");
+      setItemName("");
+      setQuantity("1");
+      setStep(1);
+      setError(null);
+      setFieldErrors({});
       queryClient.invalidateQueries({ queryKey: ["warehouse"] });
-      showToast(`Pallet ${palletNumber.trim()} stored at ${destination}`);
-      onLoaded(destination);
+      showToast(`Pallet ${storedPallet} stored at ${storedDest}`);
+      onLoaded(storedDest);
       onOpenChange(false);
     },
     onError: (err) => {
@@ -86,7 +95,7 @@ export function LoadPalletDialog({
         setFieldErrors(err.fieldErrors);
         if (err.code === "DUPLICATE_PALLET") {
           setStep(1);
-          setError("A pallet with this number or barcode already exists.");
+          setError(err.message);
         } else if (err.code === "LOCATION_OCCUPIED") {
           queryClient.invalidateQueries({ queryKey: ["warehouse"] });
           setStep(2);

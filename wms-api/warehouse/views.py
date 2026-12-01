@@ -50,6 +50,8 @@ class LoginView(TokenObtainPairView):
         response = super().post(request, *args, **kwargs)
         if response.status_code == 200:
             user = User.objects.get(username=request.data.get("username"))
+            user.last_login = timezone.now()
+            user.save(update_fields=["last_login"])
             response.data["user"] = UserSerializer(user).data
         return response
 

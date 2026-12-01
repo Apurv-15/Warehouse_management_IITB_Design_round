@@ -63,11 +63,26 @@ def load_pallet(
                 loaded_by=actor,
             )
     except IntegrityError:
+        p_num = pallet_number.strip()
+        b_code = barcode.strip()
+        field_errors = {}
+        conflicts = []
+        if Pallet.objects.filter(pallet_number=p_num).exists():
+            field_errors["pallet_number"] = [f"Pallet number '{p_num}' already exists in stock."]
+            conflicts.append(f"pallet number '{p_num}'")
+        if Pallet.objects.filter(barcode=b_code).exists():
+            field_errors["barcode"] = [f"Barcode '{b_code}' already exists in stock."]
+            conflicts.append(f"barcode '{b_code}'")
+        if not conflicts:
+            field_errors["pallet_number"] = ["Pallet number or barcode already exists in stock."]
+            msg = "A pallet with this pallet number or barcode is already in stock."
+        else:
+            msg = f"Duplicate {' and '.join(conflicts)} already in stock."
         raise DomainError(
             "DUPLICATE_PALLET",
-            "A pallet with this pallet number or barcode is already in stock.",
+            msg,
             http_status=status.HTTP_409_CONFLICT,
-            field_errors={"pallet_number": ["Pallet number or barcode already exists in stock."]},
+            field_errors=field_errors,
         )
 
     StockMovement.objects.create(
